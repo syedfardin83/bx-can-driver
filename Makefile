@@ -1,0 +1,61 @@
+TARGET = firmware
+
+ARCH ?= armv7-m
+FAMILY ?= stm32/f1
+MCU ?= stm32f103c8t6
+DEVICE ?= stm32f103c8t6
+ARCH_FLAGS ?= -mcpu=cortex-m3 -mthumb -msoft-float -DSTM32F1 -DZRTOS_ARCH_ARMV7M
+
+INCLUDES += -Iinclude/
+
+Q			:= @
+PREFIX		?= arm-none-eabi
+CC 			:= $(PREFIX)-gcc
+AR 			:= $(PREFIX)-ar
+CFLAGS += -Os -ggdb3
+CPPFLAGS += -Ilibopencm3/include -MD $(INCLUDES)
+
+
+OBJS_DIR = build/
+OBJS += $(OBJS_DIR)/main.o
+
+ELF_FILE = $(OBJS_DIR)/$(TARGET).elf
+
+SRCS_DIR = src/
+
+OPENCM3_DIR = libopencm3/
+OBJS += $(OBJS_DIR)/vector/vector.o
+
+LDSCRIPT	= $(OBJS_DIR)/generated.$(DEVICE).ld
+DEVICES_DATA = $(OPENCM3_DIR)/ld/devices.data
+
+
+all: $(OBJS) $(LDSCRIPT) $(ELF_FILE)
+
+# Build all src files
+$(OBJS_DIR)/%.o : $(SRCS_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@printf " CC $<\n"
+	$(Q)$(CC) $(CFLAGS) $(CPPFLAGS) $(ARCH_FLAGS) -o $@ -c $<
+
+# Build vector table file
+$(OBJS_DIR)/vector/vector.o : $(OPENCM3_DIR)/lib/cm3/vector.c
+	@mkdir -p $(dir $@)
+	@printf " CC $<\n"
+	$(Q)$(CC) $(CFLAGS) $(CPPFLAGS) $(ARCH_FLAGS) -o $@ -c $<
+
+# Generate LD
+$(LDSCRIPT): $(OPENCM3_DIR)/ld/linker.ld.S $(DEVICES_DATA)
+	@printf "  GENLNK  $(DEVICE)\n"
+	$(Q)$(CPP) $(ARCH_FLAGS) $(shell $(OPENCM3_DIR)/scripts/genlink.py $(DEVICES_DATA) $(DEVICE) DEFS) -P -E $< -o $@
+
+BUILD_OPTIONS = -nostartfiles -Wl,--gc-sections -Wl,-Map=$(OBJS_DIR)/$(TARGET).map
+LIB_INCLUDES = -Llibopencm3/lib -lopencm3_$(subst /,,$(FAMILY))
+
+# Generate the final elf file
+$(ELF_FILE): $(OBJS) $(LDSCRIPT)
+	@printf "	LD   $@\n"
+	$(Q)$(CC) $(OBJS) $(LIB_INCLUDES) -T $(LDSCRIPT) $(BUILD_OPTIONS) $(ARCH_FLAGS) -o $@
+
+clean:
+	rm -rf build
