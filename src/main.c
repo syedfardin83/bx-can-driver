@@ -22,12 +22,14 @@ void bx_can_setup(void){
 
 }
 
+volatile int res = -1;
+
 int main(){
 
     rcc_setup();
     bx_can_setup();
 
-    int res = can_init(
+    res = can_init(
         CAN1,
         false,
         true,
@@ -41,6 +43,10 @@ int main(){
         4,
         false,
         false);
+
+    volatile int a = 1+2+3;
+    a++;
+    a+=1;
 
     while(1){
 
