@@ -2,8 +2,11 @@
 #include "../libopencm3/include/libopencm3/stm32/gpio.h"
 #include "../libopencm3/include/libopencm3/stm32/can.h"
 
+#include <stdbool.h>
+
 void rcc_setup(void){
-    rcc_clock_setup_pll(&rcc_hsi_configs[RCC_CLOCK_HSI_64MHZ]);
+    // rcc_clock_setup_pll(&rcc_hsi_configs[RCC_CLOCK_HSI_64MHZ]);
+    rcc_clock_setup_pll(&rcc_hse_configs[RCC_CLOCK_HSE8_72MHZ]);
 }
 
 void bx_can_setup(void){
@@ -23,6 +26,21 @@ int main(){
 
     rcc_setup();
     bx_can_setup();
+
+    int res = can_init(
+        CAN1,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        CAN_BTR_SJW_1TQ,
+        CAN_BTR_TS1_13TQ, 
+        CAN_BTR_TS2_4TQ,
+        4,
+        false,
+        false);
 
     while(1){
 

@@ -14,4 +14,7 @@ build//main.o: src//main.c \
  libopencm3/include/libopencm3/cm3/memorymap.h \
  libopencm3/include/libopencm3/stm32/f1/rcc.h \
  libopencm3/include/libopencm3/stm32/common/rcc_common_all.h \
+ src//../libopencm3/include/libopencm3/stm32/gpio.h \
+ libopencm3/include/libopencm3/stm32/f1/gpio.h \
+ libopencm3/include/libopencm3/stm32/common/gpio_common_all.h \
  src//../libopencm3/include/libopencm3/stm32/can.h
