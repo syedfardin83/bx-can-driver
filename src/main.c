@@ -50,6 +50,7 @@ int main(){
 
     rcc_setup();
     bx_can_setup();
+    systick_setup();
 
     res = can_init(
         CAN1,
