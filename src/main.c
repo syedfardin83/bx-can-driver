@@ -1,8 +1,30 @@
 #include "../libopencm3/include/libopencm3/stm32/rcc.h"
 #include "../libopencm3/include/libopencm3/stm32/gpio.h"
+#include <libopencm3/cm3/systick.h>
 #include "../libopencm3/include/libopencm3/stm32/can.h"
 
 #include <stdbool.h>
+
+static volatile uint32_t system_millis = 0;
+
+void sys_tick_handler(void) {
+    system_millis++;
+}
+
+static void systick_setup(void) {
+    systick_set_clocksource(STK_CSR_CLKSOURCE_AHB);
+    systick_set_reload(rcc_ahb_frequency / 1000 - 1); /* 1 ms tick */
+    systick_clear();
+    systick_interrupt_enable();
+    systick_counter_enable();
+}
+
+static void delay_ms(uint32_t ms) {
+    uint32_t start = system_millis;
+    while ((system_millis - start) < ms) {
+        __asm__("nop");
+    }
+}
 
 void rcc_setup(void){
     // rcc_clock_setup_pll(&rcc_hsi_configs[RCC_CLOCK_HSI_64MHZ]);
@@ -44,11 +66,14 @@ int main(){
         false,
         false);
 
-    volatile int a = 1+2+3;
-    a++;
-    a+=1;
+    volatile uint8_t a = 100;
 
     while(1){
+
+        can_transmit(CAN1,0,false,false, 1, &a);
+        a++;
+
+        delay_ms(10);
 
     }
 
