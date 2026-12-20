@@ -66,7 +66,7 @@ int main(){
         false,
         false);
 
-    volatile uint8_t a = 100;
+    uint8_t a = 100;
 
     while(1){
 

@@ -17,4 +17,5 @@ build//main.o: src//main.c \
  src//../libopencm3/include/libopencm3/stm32/gpio.h \
  libopencm3/include/libopencm3/stm32/f1/gpio.h \
  libopencm3/include/libopencm3/stm32/common/gpio_common_all.h \
+ libopencm3/include/libopencm3/cm3/systick.h \
  src//../libopencm3/include/libopencm3/stm32/can.h
