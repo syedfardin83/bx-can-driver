@@ -11,6 +11,11 @@ void sys_tick_handler(void) {
     system_millis++;
 }
 
+void usb_lp_can_rx0_isr(void){
+    flag = 1;
+    can_disable_irq(CAN1,CAN_IER_FMPIE0);
+}
+
 static void systick_setup(void) {
     systick_set_clocksource(STK_CSR_CLKSOURCE_AHB);
     systick_set_reload(rcc_ahb_frequency / 1000 - 1); /* 1 ms tick */
@@ -45,12 +50,16 @@ void bx_can_setup(void){
 }
 
 volatile int res = -1;
+int flag = 0;
+uint64_t data[50] = {0}; int i=0;
 
 int main(){
 
     rcc_setup();
     bx_can_setup();
     systick_setup();
+
+    /* Transmission test
 
     res = can_init(
         CAN1,
@@ -76,6 +85,44 @@ int main(){
 
         delay_ms(10);
 
+    }
+
+    */
+
+    // Receiving test
+
+    //  Filters setup and enable interrupts
+
+        can_filter_init(0,false,true,0,0,0,true);
+
+        can_enable_irq(CAN1,CAN_IER_FMPIE0);
+
+        res = can_init(
+        CAN1,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        CAN_BTR_SJW_1TQ,
+        CAN_BTR_TS1_13TQ, 
+        CAN_BTR_TS2_4TQ,
+        4,
+        false,
+        false);
+
+    uint8_t a = 100+56;
+
+    while(1){
+        if(flag){
+            //  Receive CAN 
+            can_receive(CAN1,0,true,0,0,0,0,0,data[i],0);
+            i = i>=50 ? 0 : i+1 ;
+            flag = 0;
+            can_enable_irq(CAN1,CAN_IER_FMPIE0);
+
+        }
     }
 
     return 0;
