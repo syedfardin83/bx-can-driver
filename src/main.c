@@ -53,7 +53,7 @@ void bx_can_setup(void){
 }
 
 volatile int res = -1;
-uint64_t data[50] = {0}; int i=0;
+uint8_t data[50][8] = {0}; int i=0;
 
 int main(){
 
@@ -121,7 +121,7 @@ int main(){
     while(1){
         if(flag){
             //  Receive CAN 
-            can_receive(CAN1,0,true,0,0,0,0,0,&data[i],0);
+            can_receive(CAN1,0,true,0,0,0,0,0,data[i],0);
             i = i>= 49 ? 0 : i+1 ;
             flag = 0;
             can_enable_irq(CAN1,CAN_IER_FMPIE0);
