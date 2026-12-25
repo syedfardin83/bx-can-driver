@@ -127,7 +127,6 @@ int main(){
             i = i>= 49 ? 0 : i+1 ;
             flag = 0;
             can_enable_irq(CAN1,CAN_IER_FMPIE0);
-
         }
     }
 
