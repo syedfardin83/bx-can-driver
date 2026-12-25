@@ -466,7 +466,7 @@ LOAD /usr/lib/gcc/arm-none-eabi/15.2.0/thumb/v7-m/nofp/libgcc.a
 LOAD /usr/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a
 END GROUP
 
-.text           0x08000000      0xa10
+.text           0x08000000      0xa20
  *(.vectors)
  .vectors       0x08000000      0x150 build//vector/vector.o
                 0x08000000                vector_table
@@ -476,251 +476,251 @@ END GROUP
                 0x08000160                usb_lp_can_rx0_isr
                 0x08000178                rcc_setup
                 0x08000184                bx_can_setup
- .text.startup  0x080001bc       0xdc build//main.o
+ .text.startup  0x080001bc       0xec build//main.o
                 0x080001bc                main
- .text          0x08000298       0x98 build//vector/vector.o
-                0x08000298                usart3_isr
-                0x08000298                rtc_isr
-                0x08000298                tim7_isr
-                0x08000298                adc1_2_isr
-                0x08000298                tim1_trg_com_isr
-                0x08000298                usb_hp_can_tx_isr
-                0x08000298                tim6_isr
-                0x08000298                usb_wakeup_isr
-                0x08000298                blocking_handler
-                0x08000298                tim5_isr
-                0x08000298                otg_fs_isr
-                0x08000298                spi1_isr
-                0x08000298                exti2_isr
-                0x08000298                dma1_channel6_isr
-                0x08000298                can_rx1_isr
-                0x08000298                dma1_channel5_isr
-                0x08000298                dma2_channel5_isr
-                0x08000298                usart1_isr
-                0x08000298                usage_fault_handler
-                0x08000298                tim8_trg_com_isr
-                0x08000298                can2_rx0_isr
-                0x08000298                tim1_brk_isr
-                0x08000298                can2_rx1_isr
-                0x08000298                tim1_cc_isr
-                0x08000298                sdio_isr
-                0x08000298                eth_isr
-                0x08000298                dma1_channel4_isr
-                0x08000298                tim8_brk_isr
-                0x08000298                dma2_channel4_5_isr
-                0x08000298                pvd_isr
-                0x08000298                rcc_isr
-                0x08000298                flash_isr
-                0x08000298                uart4_isr
-                0x08000298                rtc_alarm_isr
-                0x08000298                exti15_10_isr
-                0x08000298                hard_fault_handler
-                0x08000298                exti1_isr
-                0x08000298                i2c1_ev_isr
-                0x08000298                dma2_channel1_isr
-                0x08000298                spi2_isr
-                0x08000298                tim8_up_isr
-                0x08000298                dma2_channel2_isr
-                0x08000298                exti3_isr
-                0x08000298                adc3_isr
-                0x08000298                tim3_isr
-                0x08000298                usart2_isr
-                0x08000298                i2c2_er_isr
-                0x08000298                i2c2_ev_isr
-                0x08000298                uart5_isr
-                0x08000298                fsmc_isr
-                0x08000298                dma1_channel1_isr
-                0x08000298                exti4_isr
-                0x08000298                mem_manage_handler
-                0x08000298                can2_tx_isr
-                0x08000298                exti9_5_isr
-                0x08000298                dma2_channel3_isr
-                0x08000298                dma1_channel7_isr
-                0x08000298                tim1_up_isr
-                0x08000298                can2_sce_isr
-                0x08000298                tim4_isr
-                0x08000298                dma1_channel2_isr
-                0x08000298                i2c1_er_isr
-                0x08000298                can_sce_isr
-                0x08000298                tim8_cc_isr
-                0x08000298                tamper_isr
-                0x08000298                eth_wkup_isr
-                0x08000298                bus_fault_handler
-                0x08000298                wwdg_isr
-                0x08000298                dma1_channel3_isr
-                0x08000298                spi3_isr
-                0x08000298                tim2_isr
-                0x08000298                exti0_isr
-                0x0800029a                null_handler
-                0x0800029a                sv_call_handler
-                0x0800029a                pend_sv_handler
-                0x0800029a                debug_monitor_handler
-                0x0800029a                nmi_handler
-                0x0800029c                reset_handler
+ .text          0x080002a8       0x98 build//vector/vector.o
+                0x080002a8                usart3_isr
+                0x080002a8                rtc_isr
+                0x080002a8                tim7_isr
+                0x080002a8                adc1_2_isr
+                0x080002a8                tim1_trg_com_isr
+                0x080002a8                usb_hp_can_tx_isr
+                0x080002a8                tim6_isr
+                0x080002a8                usb_wakeup_isr
+                0x080002a8                blocking_handler
+                0x080002a8                tim5_isr
+                0x080002a8                otg_fs_isr
+                0x080002a8                spi1_isr
+                0x080002a8                exti2_isr
+                0x080002a8                dma1_channel6_isr
+                0x080002a8                can_rx1_isr
+                0x080002a8                dma1_channel5_isr
+                0x080002a8                dma2_channel5_isr
+                0x080002a8                usart1_isr
+                0x080002a8                usage_fault_handler
+                0x080002a8                tim8_trg_com_isr
+                0x080002a8                can2_rx0_isr
+                0x080002a8                tim1_brk_isr
+                0x080002a8                can2_rx1_isr
+                0x080002a8                tim1_cc_isr
+                0x080002a8                sdio_isr
+                0x080002a8                eth_isr
+                0x080002a8                dma1_channel4_isr
+                0x080002a8                tim8_brk_isr
+                0x080002a8                dma2_channel4_5_isr
+                0x080002a8                pvd_isr
+                0x080002a8                rcc_isr
+                0x080002a8                flash_isr
+                0x080002a8                uart4_isr
+                0x080002a8                rtc_alarm_isr
+                0x080002a8                exti15_10_isr
+                0x080002a8                hard_fault_handler
+                0x080002a8                exti1_isr
+                0x080002a8                i2c1_ev_isr
+                0x080002a8                dma2_channel1_isr
+                0x080002a8                spi2_isr
+                0x080002a8                tim8_up_isr
+                0x080002a8                dma2_channel2_isr
+                0x080002a8                exti3_isr
+                0x080002a8                adc3_isr
+                0x080002a8                tim3_isr
+                0x080002a8                usart2_isr
+                0x080002a8                i2c2_er_isr
+                0x080002a8                i2c2_ev_isr
+                0x080002a8                uart5_isr
+                0x080002a8                fsmc_isr
+                0x080002a8                dma1_channel1_isr
+                0x080002a8                exti4_isr
+                0x080002a8                mem_manage_handler
+                0x080002a8                can2_tx_isr
+                0x080002a8                exti9_5_isr
+                0x080002a8                dma2_channel3_isr
+                0x080002a8                dma1_channel7_isr
+                0x080002a8                tim1_up_isr
+                0x080002a8                can2_sce_isr
+                0x080002a8                tim4_isr
+                0x080002a8                dma1_channel2_isr
+                0x080002a8                i2c1_er_isr
+                0x080002a8                can_sce_isr
+                0x080002a8                tim8_cc_isr
+                0x080002a8                tamper_isr
+                0x080002a8                eth_wkup_isr
+                0x080002a8                bus_fault_handler
+                0x080002a8                wwdg_isr
+                0x080002a8                dma1_channel3_isr
+                0x080002a8                spi3_isr
+                0x080002a8                tim2_isr
+                0x080002a8                exti0_isr
+                0x080002aa                null_handler
+                0x080002aa                sv_call_handler
+                0x080002aa                pend_sv_handler
+                0x080002aa                debug_monitor_handler
+                0x080002aa                nmi_handler
+                0x080002ac                reset_handler
  .text.can_init
-                0x08000330      0x12a libopencm3/lib/libopencm3_stm32f1.a(can.o)
-                0x08000330                can_init
- *fill*         0x0800045a        0x2 
+                0x08000340      0x12a libopencm3/lib/libopencm3_stm32f1.a(can.o)
+                0x08000340                can_init
+ *fill*         0x0800046a        0x2 
  .text.can_filter_init
-                0x0800045c       0x98 libopencm3/lib/libopencm3_stm32f1.a(can.o)
-                0x0800045c                can_filter_init
+                0x0800046c       0x98 libopencm3/lib/libopencm3_stm32f1.a(can.o)
+                0x0800046c                can_filter_init
  .text.can_enable_irq
-                0x080004f4        0x8 libopencm3/lib/libopencm3_stm32f1.a(can.o)
-                0x080004f4                can_enable_irq
+                0x08000504        0x8 libopencm3/lib/libopencm3_stm32f1.a(can.o)
+                0x08000504                can_enable_irq
  .text.can_disable_irq
-                0x080004fc        0xa libopencm3/lib/libopencm3_stm32f1.a(can.o)
-                0x080004fc                can_disable_irq
+                0x0800050c        0xa libopencm3/lib/libopencm3_stm32f1.a(can.o)
+                0x0800050c                can_disable_irq
  .text.can_fifo_release
-                0x08000506       0x16 libopencm3/lib/libopencm3_stm32f1.a(can.o)
-                0x08000506                can_fifo_release
+                0x08000516       0x16 libopencm3/lib/libopencm3_stm32f1.a(can.o)
+                0x08000516                can_fifo_release
  .text.can_fifo_pending
-                0x0800051c        0xe libopencm3/lib/libopencm3_stm32f1.a(can.o)
-                0x0800051c                can_fifo_pending
+                0x0800052c        0xe libopencm3/lib/libopencm3_stm32f1.a(can.o)
+                0x0800052c                can_fifo_pending
  .text.can_receive
-                0x0800052a       0xbe libopencm3/lib/libopencm3_stm32f1.a(can.o)
-                0x0800052a                can_receive
+                0x0800053a       0xbe libopencm3/lib/libopencm3_stm32f1.a(can.o)
+                0x0800053a                can_receive
  .text.gpio_set_mode
-                0x080005e8       0x6a libopencm3/lib/libopencm3_stm32f1.a(gpio.o)
-                0x080005e8                gpio_set_mode
- *fill*         0x08000652        0x2 
+                0x080005f8       0x6a libopencm3/lib/libopencm3_stm32f1.a(gpio.o)
+                0x080005f8                gpio_set_mode
+ *fill*         0x08000662        0x2 
  .text.rcc_is_osc_ready
-                0x08000654       0x58 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x08000654                rcc_is_osc_ready
+                0x08000664       0x58 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x08000664                rcc_is_osc_ready
  .text.rcc_wait_for_osc_ready
-                0x080006ac       0x10 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x080006ac                rcc_wait_for_osc_ready
+                0x080006bc       0x10 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x080006bc                rcc_wait_for_osc_ready
  .text.rcc_osc_on
-                0x080006bc       0x60 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x080006bc                rcc_osc_on
+                0x080006cc       0x60 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x080006cc                rcc_osc_on
  .text.rcc_set_sysclk_source
-                0x0800071c       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x0800071c                rcc_set_sysclk_source
+                0x0800072c       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x0800072c                rcc_set_sysclk_source
  .text.rcc_set_pll_multiplication_factor
-                0x08000730       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x08000730                rcc_set_pll_multiplication_factor
+                0x08000740       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x08000740                rcc_set_pll_multiplication_factor
  .text.rcc_set_pll2_multiplication_factor
-                0x08000744       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x08000744                rcc_set_pll2_multiplication_factor
+                0x08000754       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x08000754                rcc_set_pll2_multiplication_factor
  .text.rcc_set_pll3_multiplication_factor
-                0x08000758       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x08000758                rcc_set_pll3_multiplication_factor
+                0x08000768       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x08000768                rcc_set_pll3_multiplication_factor
  .text.rcc_set_pll_source
-                0x0800076c       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x0800076c                rcc_set_pll_source
+                0x0800077c       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x0800077c                rcc_set_pll_source
  .text.rcc_set_pllxtpre
-                0x08000780       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x08000780                rcc_set_pllxtpre
+                0x08000790       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x08000790                rcc_set_pllxtpre
  .text.rcc_set_adcpre
-                0x08000794       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x08000794                rcc_set_adcpre
+                0x080007a4       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x080007a4                rcc_set_adcpre
  .text.rcc_set_ppre2
-                0x080007a8       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x080007a8                rcc_set_ppre2
+                0x080007b8       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x080007b8                rcc_set_ppre2
  .text.rcc_set_ppre1
-                0x080007bc       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x080007bc                rcc_set_ppre1
+                0x080007cc       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x080007cc                rcc_set_ppre1
  .text.rcc_set_hpre
-                0x080007d0       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x080007d0                rcc_set_hpre
+                0x080007e0       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x080007e0                rcc_set_hpre
  .text.rcc_set_usbpre
-                0x080007e4       0x18 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x080007e4                rcc_set_usbpre
+                0x080007f4       0x18 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x080007f4                rcc_set_usbpre
  .text.rcc_set_prediv1
-                0x080007fc       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x080007fc                rcc_set_prediv1
+                0x0800080c       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x0800080c                rcc_set_prediv1
  .text.rcc_set_prediv2
-                0x08000810       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x08000810                rcc_set_prediv2
+                0x08000820       0x14 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x08000820                rcc_set_prediv2
  .text.rcc_set_prediv1_source
-                0x08000824       0x18 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x08000824                rcc_set_prediv1_source
+                0x08000834       0x18 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x08000834                rcc_set_prediv1_source
  .text.rcc_clock_setup_pll
-                0x0800083c       0xbc libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x0800083c                rcc_clock_setup_pll
+                0x0800084c       0xbc libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x0800084c                rcc_clock_setup_pll
  .text.rcc_periph_clock_enable
-                0x080008f8       0x1a libopencm3/lib/libopencm3_stm32f1.a(rcc_common_all.o)
-                0x080008f8                rcc_periph_clock_enable
+                0x08000908       0x1a libopencm3/lib/libopencm3_stm32f1.a(rcc_common_all.o)
+                0x08000908                rcc_periph_clock_enable
  .text.systick_set_reload
-                0x08000912        0xc libopencm3/lib/libopencm3_stm32f1.a(systick.o)
-                0x08000912                systick_set_reload
+                0x08000922        0xc libopencm3/lib/libopencm3_stm32f1.a(systick.o)
+                0x08000922                systick_set_reload
  .text.systick_set_clocksource
-                0x0800091e       0x14 libopencm3/lib/libopencm3_stm32f1.a(systick.o)
-                0x0800091e                systick_set_clocksource
+                0x0800092e       0x14 libopencm3/lib/libopencm3_stm32f1.a(systick.o)
+                0x0800092e                systick_set_clocksource
  .text.systick_interrupt_enable
-                0x08000932        0xe libopencm3/lib/libopencm3_stm32f1.a(systick.o)
-                0x08000932                systick_interrupt_enable
+                0x08000942        0xe libopencm3/lib/libopencm3_stm32f1.a(systick.o)
+                0x08000942                systick_interrupt_enable
  .text.systick_counter_enable
-                0x08000940        0xe libopencm3/lib/libopencm3_stm32f1.a(systick.o)
-                0x08000940                systick_counter_enable
+                0x08000950        0xe libopencm3/lib/libopencm3_stm32f1.a(systick.o)
+                0x08000950                systick_counter_enable
  .text.systick_clear
-                0x0800094e        0xa libopencm3/lib/libopencm3_stm32f1.a(systick.o)
-                0x0800094e                systick_clear
+                0x0800095e        0xa libopencm3/lib/libopencm3_stm32f1.a(systick.o)
+                0x0800095e                systick_clear
  .text.nvic_enable_irq
-                0x08000958       0x18 libopencm3/lib/libopencm3_stm32f1.a(nvic.o)
-                0x08000958                nvic_enable_irq
+                0x08000968       0x18 libopencm3/lib/libopencm3_stm32f1.a(nvic.o)
+                0x08000968                nvic_enable_irq
  .text.flash_set_ws
-                0x08000970       0x14 libopencm3/lib/libopencm3_stm32f1.a(flash_common_all.o)
-                0x08000970                flash_set_ws
-                0x08000984                        . = ALIGN (0x4)
+                0x08000980       0x14 libopencm3/lib/libopencm3_stm32f1.a(flash_common_all.o)
+                0x08000980                flash_set_ws
+                0x08000994                        . = ALIGN (0x4)
  *(.rodata*)
  .rodata.rcc_hse_configs
-                0x08000984       0x8c libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
-                0x08000984                rcc_hse_configs
-                0x08000a10                        . = ALIGN (0x4)
+                0x08000994       0x8c libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+                0x08000994                rcc_hse_configs
+                0x08000a20                        . = ALIGN (0x4)
 
-.glue_7         0x08000a10        0x0
- .glue_7        0x08000a10        0x0 linker stubs
+.glue_7         0x08000a20        0x0
+ .glue_7        0x08000a20        0x0 linker stubs
 
-.glue_7t        0x08000a10        0x0
- .glue_7t       0x08000a10        0x0 linker stubs
+.glue_7t        0x08000a20        0x0
+ .glue_7t       0x08000a20        0x0 linker stubs
 
-.vfp11_veneer   0x08000a10        0x0
- .vfp11_veneer  0x08000a10        0x0 linker stubs
+.vfp11_veneer   0x08000a20        0x0
+ .vfp11_veneer  0x08000a20        0x0 linker stubs
 
-.v4_bx          0x08000a10        0x0
- .v4_bx         0x08000a10        0x0 linker stubs
+.v4_bx          0x08000a20        0x0
+ .v4_bx         0x08000a20        0x0 linker stubs
 
-.iplt           0x08000a10        0x0
- .iplt          0x08000a10        0x0 build//main.o
+.iplt           0x08000a20        0x0
+ .iplt          0x08000a20        0x0 build//main.o
 
-.rel.dyn        0x08000a10        0x0
- .rel.iplt      0x08000a10        0x0 build//main.o
+.rel.dyn        0x08000a20        0x0
+ .rel.iplt      0x08000a20        0x0 build//main.o
 
-.preinit_array  0x08000a10        0x0
-                0x08000a10                        . = ALIGN (0x4)
-                0x08000a10                        __preinit_array_start = .
+.preinit_array  0x08000a20        0x0
+                0x08000a20                        . = ALIGN (0x4)
+                0x08000a20                        __preinit_array_start = .
  *(.preinit_array)
-                0x08000a10                        __preinit_array_end = .
+                0x08000a20                        __preinit_array_end = .
 
-.init_array     0x08000a10        0x0
-                0x08000a10                        . = ALIGN (0x4)
-                0x08000a10                        __init_array_start = .
+.init_array     0x08000a20        0x0
+                0x08000a20                        . = ALIGN (0x4)
+                0x08000a20                        __init_array_start = .
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array)
-                0x08000a10                        __init_array_end = .
+                0x08000a20                        __init_array_end = .
 
-.fini_array     0x08000a10        0x0
-                0x08000a10                        . = ALIGN (0x4)
-                0x08000a10                        __fini_array_start = .
+.fini_array     0x08000a20        0x0
+                0x08000a20                        . = ALIGN (0x4)
+                0x08000a20                        __fini_array_start = .
  *(.fini_array)
  *(SORT_BY_NAME(.fini_array.*))
-                0x08000a10                        __fini_array_end = .
+                0x08000a20                        __fini_array_end = .
 
 .ARM.extab
  *(.ARM.extab*)
 
-.ARM.exidx      0x08000a10        0x0
-                0x08000a10                        __exidx_start = .
+.ARM.exidx      0x08000a20        0x0
+                0x08000a20                        __exidx_start = .
  *(.ARM.exidx*)
-                0x08000a10                        __exidx_end = .
-                0x08000a10                        . = ALIGN (0x4)
-                0x08000a10                        _etext = .
+                0x08000a20                        __exidx_end = .
+                0x08000a20                        . = ALIGN (0x4)
+                0x08000a20                        _etext = .
 
 .noinit
  *(.noinit*)
-                0x08000a10                        . = ALIGN (0x4)
+                0x08000a20                        . = ALIGN (0x4)
 
-.data           0x20000000       0x10 load address 0x08000a10
+.data           0x20000000       0x10 load address 0x08000a20
                 0x20000000                        _data = .
  *(.data*)
  .data          0x20000000        0x4 build//main.o
@@ -737,39 +737,45 @@ END GROUP
  *(.ramtext*)
                 0x20000010                        . = ALIGN (0x4)
                 0x20000010                        _edata = .
-                0x08000a10                        _data_loadaddr = LOADADDR (.data)
+                0x08000a20                        _data_loadaddr = LOADADDR (.data)
 
-.igot.plt       0x20000010        0x0 load address 0x08000a20
+.igot.plt       0x20000010        0x0 load address 0x08000a30
  .igot.plt      0x20000010        0x0 build//main.o
 
-.bss            0x20000010      0x19c load address 0x08000a20
+.bss            0x20000010      0x1a8 load address 0x08000a30
  *(.bss*)
- .bss           0x20000010      0x19c build//main.o
+ .bss           0x20000010      0x1a8 build//main.o
                 0x20000014                flag
-                0x20000018                data
-                0x200001a8                i
+                0x20000018                id
+                0x2000001c                timestamp
+                0x2000001e                data
+                0x200001b0                i
+                0x200001b4                length
+                0x200001b5                fmi
+                0x200001b6                rtr
+                0x200001b7                ext
  *(COMMON)
-                0x200001ac                        . = ALIGN (0x4)
-                0x200001ac                        _ebss = .
+                0x200001b8                        . = ALIGN (0x4)
+                0x200001b8                        _ebss = .
 
 /DISCARD/
  *(.eh_frame)
-                0x200001ac                        . = ALIGN (0x4)
-                0x200001ac                        end = .
+                0x200001b8                        . = ALIGN (0x4)
+                0x200001b8                        end = .
                 0x20005000                        PROVIDE (_stack = (ORIGIN (ram) + LENGTH (ram)))
 OUTPUT(build//firmware.elf elf32-littlearm)
 LOAD linker stubs
 
-.debug_info     0x00000000     0x3992
- .debug_info    0x00000000      0x88e build//main.o
- .debug_info    0x0000088e      0x2c9 build//vector/vector.o
- .debug_info    0x00000b57      0xba3 libopencm3/lib/libopencm3_stm32f1.a(can.o)
- .debug_info    0x000016fa      0x1fd libopencm3/lib/libopencm3_stm32f1.a(gpio.o)
- .debug_info    0x000018f7     0x14d0 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
- .debug_info    0x00002dc7      0x60d libopencm3/lib/libopencm3_stm32f1.a(rcc_common_all.o)
- .debug_info    0x000033d4      0x28f libopencm3/lib/libopencm3_stm32f1.a(systick.o)
- .debug_info    0x00003663      0x239 libopencm3/lib/libopencm3_stm32f1.a(nvic.o)
- .debug_info    0x0000389c       0xf6 libopencm3/lib/libopencm3_stm32f1.a(flash_common_all.o)
+.debug_info     0x00000000     0x3a08
+ .debug_info    0x00000000      0x904 build//main.o
+ .debug_info    0x00000904      0x2c9 build//vector/vector.o
+ .debug_info    0x00000bcd      0xba3 libopencm3/lib/libopencm3_stm32f1.a(can.o)
+ .debug_info    0x00001770      0x1fd libopencm3/lib/libopencm3_stm32f1.a(gpio.o)
+ .debug_info    0x0000196d     0x14d0 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+ .debug_info    0x00002e3d      0x60d libopencm3/lib/libopencm3_stm32f1.a(rcc_common_all.o)
+ .debug_info    0x0000344a      0x28f libopencm3/lib/libopencm3_stm32f1.a(systick.o)
+ .debug_info    0x000036d9      0x239 libopencm3/lib/libopencm3_stm32f1.a(nvic.o)
+ .debug_info    0x00003912       0xf6 libopencm3/lib/libopencm3_stm32f1.a(flash_common_all.o)
 
 .debug_abbrev   0x00000000      0xdf1
  .debug_abbrev  0x00000000      0x22e build//main.o
@@ -862,20 +868,20 @@ LOAD linker stubs
  .debug_macro   0x00004e1b      0x3a9 libopencm3/lib/libopencm3_stm32f1.a(nvic.o)
  .debug_macro   0x000051c4       0xc0 libopencm3/lib/libopencm3_stm32f1.a(flash_common_all.o)
 
-.debug_line     0x00000000     0x2d01
- .debug_line    0x00000000      0x3e3 build//main.o
- .debug_line    0x000003e3      0x35e build//vector/vector.o
- .debug_line    0x00000741      0x81f libopencm3/lib/libopencm3_stm32f1.a(can.o)
- .debug_line    0x00000f60      0x37c libopencm3/lib/libopencm3_stm32f1.a(gpio.o)
- .debug_line    0x000012dc      0xce7 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
- .debug_line    0x00001fc3      0x3d9 libopencm3/lib/libopencm3_stm32f1.a(rcc_common_all.o)
- .debug_line    0x0000239c      0x32d libopencm3/lib/libopencm3_stm32f1.a(systick.o)
- .debug_line    0x000026c9      0x35d libopencm3/lib/libopencm3_stm32f1.a(nvic.o)
- .debug_line    0x00002a26      0x2db libopencm3/lib/libopencm3_stm32f1.a(flash_common_all.o)
+.debug_line     0x00000000     0x2cfc
+ .debug_line    0x00000000      0x3de build//main.o
+ .debug_line    0x000003de      0x35e build//vector/vector.o
+ .debug_line    0x0000073c      0x81f libopencm3/lib/libopencm3_stm32f1.a(can.o)
+ .debug_line    0x00000f5b      0x37c libopencm3/lib/libopencm3_stm32f1.a(gpio.o)
+ .debug_line    0x000012d7      0xce7 libopencm3/lib/libopencm3_stm32f1.a(rcc.o)
+ .debug_line    0x00001fbe      0x3d9 libopencm3/lib/libopencm3_stm32f1.a(rcc_common_all.o)
+ .debug_line    0x00002397      0x32d libopencm3/lib/libopencm3_stm32f1.a(systick.o)
+ .debug_line    0x000026c4      0x35d libopencm3/lib/libopencm3_stm32f1.a(nvic.o)
+ .debug_line    0x00002a21      0x2db libopencm3/lib/libopencm3_stm32f1.a(flash_common_all.o)
 
 .debug_str      0x00000000    0x105e8
  .debug_str     0x00000000    0x105e8 build//main.o
-                               0xd49e (size before relaxing)
+                               0xd4af (size before relaxing)
  .debug_str     0x000105e8        0x0 build//vector/vector.o
                                0x68a4 (size before relaxing)
  .debug_str     0x000105e8        0x0 libopencm3/lib/libopencm3_stm32f1.a(can.o)

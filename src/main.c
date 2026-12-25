@@ -45,7 +45,7 @@ void bx_can_setup(void){
 
     //  Setup bxCAN pins
     gpio_set_mode(GPIOA,GPIO_MODE_OUTPUT_50_MHZ,GPIO_CNF_OUTPUT_ALTFN_PUSHPULL,GPIO_CAN1_TX);
-    gpio_set_mode(GPIOA,GPIO_MODE_INPUT,GPIO_CNF_INPUT_PULL_UPDOWN,GPIO_CAN1_RX);
+    gpio_set_mode(GPIOA,GPIO_MODE_INPUT,GPIO_CNF_INPUT_FLOAT,GPIO_CAN1_RX);
 
     //  Enable clock for bxCAN peripheral
     rcc_periph_clock_enable(RCC_CAN1);
@@ -54,6 +54,8 @@ void bx_can_setup(void){
 
 volatile int res = -1;
 uint8_t data[50][8] = {0}; int i=0;
+
+uint32_t id; bool ext; bool rtr; uint8_t fmi; uint8_t length; uint16_t timestamp;
 
 int main(){
 
@@ -121,7 +123,7 @@ int main(){
     while(1){
         if(flag){
             //  Receive CAN 
-            can_receive(CAN1,0,true,0,0,0,0,0,data[i],0);
+            can_receive(CAN1,0,true,&id,&ext,&rtr,&fmi,&length,data[i],&timestamp);
             i = i>= 49 ? 0 : i+1 ;
             flag = 0;
             can_enable_irq(CAN1,CAN_IER_FMPIE0);
