@@ -1,11 +1,14 @@
 #include "../libopencm3/include/libopencm3/stm32/rcc.h"
 #include "../libopencm3/include/libopencm3/stm32/gpio.h"
 #include <libopencm3/cm3/systick.h>
+#include <libopencm3/cm3/nvic.h>
 #include "../libopencm3/include/libopencm3/stm32/can.h"
 
 #include <stdbool.h>
 
 static volatile uint32_t system_millis = 0;
+volatile int flag = 0;
+
 
 void sys_tick_handler(void) {
     system_millis++;
@@ -50,7 +53,6 @@ void bx_can_setup(void){
 }
 
 volatile int res = -1;
-int flag = 0;
 uint64_t data[50] = {0}; int i=0;
 
 int main(){
@@ -92,12 +94,8 @@ int main(){
     // Receiving test
 
     //  Filters setup and enable interrupts
-
-        can_filter_init(0,false,true,0,0,0,true);
-
-        can_enable_irq(CAN1,CAN_IER_FMPIE0);
-
-        res = can_init(
+    
+    res = can_init(
         CAN1,
         false,
         true,
@@ -112,13 +110,19 @@ int main(){
         false,
         false);
 
+        can_filter_init(0,false,true,0,0,0,true);
+    
+        nvic_enable_irq(NVIC_USB_LP_CAN_RX0_IRQ);
+    
+        can_enable_irq(CAN1,CAN_IER_FMPIE0);
+        
     uint8_t a = 100+56;
 
     while(1){
         if(flag){
             //  Receive CAN 
-            can_receive(CAN1,0,true,0,0,0,0,0,data[i],0);
-            i = i>=50 ? 0 : i+1 ;
+            can_receive(CAN1,0,true,0,0,0,0,0,&data[i],0);
+            i = i>= 49 ? 0 : i+1 ;
             flag = 0;
             can_enable_irq(CAN1,CAN_IER_FMPIE0);
 
